@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "MotoXpress Cliente",
+  "short_name": "MotoXpress",
+  "description": "Solicitá tu viaje en moto por Perico, Jujuy.",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080D16",
+  "theme_color": "#080D16",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
