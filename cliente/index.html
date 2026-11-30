@@ -444,6 +444,9 @@
             bottom: 20px; left: 20px; right: 20px;
             z-index: 10;
         }
+        /* Deja pasar los gestos del dedo al mapa; la tarjeta es solo informativa. */
+        .map-overlay, .location-card { pointer-events: none; }
+        #map { touch-action: none; }
         
         .location-card {
             background: rgba(255, 255, 255, 0.95);
@@ -616,6 +619,9 @@
         
         .btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(37, 211, 102, 0.4); }
         .btn-whatsapp svg { width: 24px; height: 24px; fill: white; }
+        .btn-send-motoxpress { background: linear-gradient(135deg,#1687FF 0%,#0753B8 100%); box-shadow: 0 8px 25px rgba(22,135,255,.28); }
+        .btn-send-motoxpress:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(22,135,255,.38); }
+        .btn-send-motoxpress svg { width: 22px; height: 22px; flex: 0 0 auto; }
         
         .btn-call {
             background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
@@ -1669,42 +1675,11 @@ body {
                 <div class="history-list" id="historyList"></div>
             </div>
 
-            <!-- FEATURES - POR QUE ELEGIRNOS (AHORA ABAJO) -->
-            <h2 class="section-title fade-in">¿Por qué elegirnos?</h2>
-            <div class="features-list">
-                <div class="feature-item fade-in stagger-1">
-                    <div class="feature-icon" style="background: rgba(0,212,170,0.15);">
-                        <svg viewBox="0 0 24 24" fill="#00D4AA"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-                    </div>
-                    <div class="feature-text">
-                        <h4>Seguro incluido</h4>
-                        <p>Todos los viajes cuentan con cobertura de seguro</p>
-                    </div>
-                </div>
-                <div class="feature-item fade-in stagger-2">
-                    <div class="feature-icon" style="background: rgba(255,184,0,0.15);">
-                        <svg viewBox="0 0 24 24" fill="#FFB800"><path d="M11.99 2C6.47 2 2 6.47 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
-                    </div>
-                    <div class="feature-text">
-                        <h4>Rapido y puntual</h4>
-                        <p>Llegamos en menos de 10 minutos</p>
-                    </div>
-                </div>
-                <div class="feature-item fade-in stagger-3">
-                    <div class="feature-icon" style="background: rgba(0,212,170,0.15);">
-                        <svg viewBox="0 0 24 24" fill="#00D4AA"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-                    </div>
-                    <div class="feature-text">
-                        <h4>Pago en efectivo y transferencia</h4>
-                        <p>Pagas al finalizar el viaje, sin complicaciones</p>
-                    </div>
-                </div>
-            </div>
-
+            <!-- Se quita el bloque promocional para mantener la pantalla del mapa más despejada. -->
 
 
             <!-- FOOTER -->
-            <footer class="app-footer">
+            <footer class="app-footer" style="display:none;">
                 <p class="footer-brand">MotoXpress</p>
                 <p>Servicio de viajes en moto en Perico</p>
                 <p style="margin-top: 4px;">Horario: 08:00 a 02:00 | Perico, Jujuy, Argentina</p>
@@ -1763,9 +1738,9 @@ body {
                 </div>
                 <div class="modal-actions">
                     <button type="button" class="btn btn-secondary" id="cancelBtn">Cancelar</button>
-                    <button type="submit" class="btn btn-whatsapp">
-                        <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                        Enviar por WhatsApp
+                    <button type="submit" class="btn btn-send-motoxpress">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                        Enviar a MotoXpress
                     </button>
                 </div>
             </form>
@@ -2896,7 +2871,7 @@ body {
             startCustomerRideStatusTracking(savedCustomerTrackingToken);
         }
 
-        // ===== BOOKING FORM: GUARDA SOLICITUD Y LUEGO ABRE WHATSAPP =====
+        // ===== BOOKING FORM: ENVÍA LA SOLICITUD DIRECTAMENTE A MOTOXPRESS =====
         bookingForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
@@ -2910,8 +2885,6 @@ body {
             const name = document.getElementById('clientName').value.trim();
             const phoneRaw = document.getElementById('clientPhone').value.trim();
             const phone = phoneRaw.replace(/[^0-9+]/g, '');
-            const price = document.getElementById('modalPrice').value;
-            const notes = document.getElementById('notes').value.trim();
 
             if (phone.replace(/\D/g, '').length < 8 || phone.replace(/\D/g, '').length > 15) {
                 showToast('Ingresá un teléfono válido para contactarte', 'error');
@@ -2923,26 +2896,30 @@ body {
                 return;
             }
 
-            // Abrimos una pestaña desde el gesto del usuario para evitar bloqueos
-            // del navegador mientras se guarda la solicitud en segundo plano.
-            const whatsappWindow = window.open('about:blank', '_blank');
             submitButton.disabled = true;
-            submitButton.textContent = 'Enviando solicitud…';
+            submitButton.textContent = 'Enviando a MotoXpress…';
 
             const serviceType = modoActual === 'mensajeria' ? 'mensajeria' : 'viaje';
             let trackingToken;
-            try { trackingToken = createCustomerTrackingToken(); }
-            catch (tokenError) { showToast(tokenError.message || 'No se pudo preparar el seguimiento seguro.', 'error'); if (whatsappWindow) whatsappWindow.close(); submitButton.disabled = false; return; }
+            try {
+                trackingToken = createCustomerTrackingToken();
+            } catch (tokenError) {
+                showToast(tokenError.message || 'No se pudo preparar el seguimiento seguro.', 'error');
+                submitButton.disabled = false;
+                submitButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Enviar a MotoXpress';
+                return;
+            }
+
             const requestRow = {
                 tracking_token: trackingToken,
                 customer_name: name,
                 customer_phone: phone,
                 origin_label: originAddress || 'Punto A',
-                origin_lat: originPos ? originPos.lat : null,
-                origin_lng: originPos ? originPos.lng : null,
+                origin_lat: originPos.lat,
+                origin_lng: originPos.lng,
                 destination_label: destAddress || 'Punto B',
-                destination_lat: destPos ? destPos.lat : null,
-                destination_lng: destPos ? destPos.lng : null,
+                destination_lat: destPos.lat,
+                destination_lng: destPos.lng,
                 distance_km: Number(currentDistance.toFixed(1)),
                 duration_minutes: Number(currentTime),
                 quoted_amount: Number(currentPrice.toFixed(2)),
@@ -2955,53 +2932,22 @@ body {
             };
 
             try {
-                const { error } = await motoXpressSupabase
-                    .from('ride_requests')
-                    .insert(requestRow);
-
+                const { error } = await motoXpressSupabase.from('ride_requests').insert(requestRow);
                 if (error) throw error;
 
-                if (serviceType === 'viaje') startCustomerRideStatusTracking(trackingToken);
-
-                let message = '';
-                message += '*Nombre:* ' + encodeURIComponent(name) + '%0A';
-                message += '*Teléfono:* ' + encodeURIComponent(phoneRaw) + '%0A';
-                message += '*Tipo:* ' + (serviceType === 'mensajeria' ? 'Mensajería' : 'Viaje') + '%0A';
-                message += '*Origen:* ' + encodeURIComponent(originAddress || 'Punto A') + '%0A';
-                if (originPos) message += 'https://maps.google.com/?q=' + originPos.lat + ',' + originPos.lng + '%0A';
-                message += '*Destino:* ' + encodeURIComponent(destAddress || 'Punto B') + '%0A';
-                if (destPos) message += 'https://maps.google.com/?q=' + destPos.lat + ',' + destPos.lng + '%0A';
-                message += '*Distancia y tiempo:* ' + currentDistance.toFixed(1) + ' km - ~' + currentTime + ' min%0A';
-                message += '*Precio estimado:* ' + encodeURIComponent(price) + '%0A';
-                if (notes) message += '*Nota:* ' + encodeURIComponent(notes) + '%0A';
-
-                if (serviceType === 'mensajeria' && paqueteTamano) {
-                    message += '%0A*Detalle del paquete:*%0A';
-                    message += '- Tamaño: ' + encodeURIComponent(paqueteTamano) + '%0A';
-                    if (paqueteDescripcion) message += '- Tipo: ' + encodeURIComponent(paqueteDescripcion) + '%0A';
-                    if (paqueteFragil) message += '- Frágil: Sí%0A';
-                }
-
-                message += '%0AEspero tu confirmación, gracias!';
-                if (whatsappWindow) {
-                    whatsappWindow.location.href = 'https://wa.me/543885979711?text=' + message;
-                } else {
-                    window.location.href = 'https://wa.me/543885979711?text=' + message;
-                }
-
-                if (modoActual === 'viaje') {
-                    trackingStatus.textContent = 'Cuando el conductor acepte el viaje, el GPS solicitará permiso y compartirá tu ubicación automáticamente con él.';
+                if (serviceType === 'viaje') {
+                    startCustomerRideStatusTracking(trackingToken);
+                    trackingStatus.textContent = 'Tu solicitud llegó a MotoXpress. Cuando el conductor acepte, el GPS solicitará permiso y compartirá tu ubicación automáticamente con él.';
                 }
                 closeModalFn();
                 bookingForm.reset();
-                showToast('Solicitud recibida. Abriendo WhatsApp…');
+                showToast('¡Solicitud enviada a MotoXpress! El conductor recibirá la notificación.');
             } catch (error) {
                 console.error('Error al guardar solicitud MotoXpress:', error);
-                if (whatsappWindow) whatsappWindow.close();
                 showToast('No se pudo registrar la solicitud. Revisá tu conexión e intentá otra vez.', 'error');
             } finally {
                 submitButton.disabled = false;
-                submitButton.innerHTML = '<svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Enviar por WhatsApp';
+                submitButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Enviar a MotoXpress';
             }
         });
 
@@ -3310,11 +3256,10 @@ body {
             });
             document.getElementById('locateCustomerBtn').addEventListener('click', locateCustomer);
             document.getElementById('clearAllLocationsBtn').addEventListener('click', () => clearMapPoint('all'));
-            // En Android se fija la escala para evitar zoom accidental; otros dispositivos conservan zoom accesible.
+            // En Android no se bloquean los gestos globales: el mapa necesita arrastre y zoom táctil.
             if (/Android/i.test(navigator.userAgent)) {
                 const viewport = document.querySelector('meta[name="viewport"]');
-                if (viewport) viewport.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no');
-                document.documentElement.style.touchAction = 'pan-y';
+                if (viewport) viewport.setAttribute('content', 'width=device-width, initial-scale=1.0');
             }
             loadHistory();
             verificarHorario();
