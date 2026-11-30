@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#07111f">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>MotoXpress | Panel del conductor · GPS avanzado integral</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<style>
+:root{--bg:#07111f;--panel:#101d2e;--panel2:#14243a;--line:#24364d;--text:#f4f7fb;--muted:#9aabc0;--blue:#1688ff;--cyan:#27c7ff;--green:#19c784;--red:#ff5364;--yellow:#ffc857}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#12345b 0,transparent 36%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input{font:inherit}button{border:0;cursor:pointer;font-weight:800}.wrap{width:min(100%,900px);margin:auto;padding:18px 15px 42px}.brand{display:flex;align-items:center;gap:12px;margin:10px 0 22px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#0879f9,#20c5ff);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 24px #0879f955}.brand h1{font-size:20px;margin:0;letter-spacing:.4px}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.tag{margin-left:auto;border:1px solid #24517a;background:#0b2540;color:#74c8ff;padding:7px 10px;border-radius:999px;font-size:11px;font-weight:800}.card{background:linear-gradient(145deg,#122239,#0d1929);border:1px solid var(--line);border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 12px 30px #0002}.eyebrow{font-size:11px;color:#8da5bf;text-transform:uppercase;letter-spacing:1.3px;font-weight:900}.title{font-size:20px;font-weight:900;margin:6px 0 14px}.muted{color:var(--muted)}.small{font-size:12px}.field{display:block;width:100%;background:#081523;color:#fff;border:1px solid #2a405b;border-radius:12px;padding:14px;margin:8px 0 13px;outline:none}.field:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1688ff22}.primary,.secondary,.danger,.success{padding:13px 15px;border-radius:12px;color:#fff}.primary{background:linear-gradient(135deg,#0879f9,#16a9ff);width:100%}.secondary{background:#20334b;border:1px solid #36516f}.danger{background:#a92e42}.success{background:#087c58}.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#0a1726;border:1px solid #223750;border-radius:14px;padding:14px}.stat strong{display:block;font-size:25px;margin:7px 0 2px}.stat span{font-size:11px;color:var(--muted)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.pill{font-size:10px;font-weight:900;padding:6px 9px;border-radius:99px;background:#24344a;color:#d5e5f6}.pill.green{background:#0b3d31;color:#6ff0bf}.pill.yellow{background:#4a3815;color:#ffdc82}.pill.red{background:#4a1d2a;color:#ff9dab}.ride{border:1px solid #263b55;background:#0a1726;border-radius:15px;padding:14px;margin:10px 0}.ride-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.ride h3{font-size:16px;margin:10px 0}.route{display:grid;gap:7px;margin:12px 0}.point{display:flex;gap:9px;align-items:flex-start;font-size:13px}.dot{width:10px;height:10px;border-radius:50%;background:#20c6a0;margin-top:4px;flex:none}.dot.end{background:#ff5364}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1;min-width:105px}.price{font-size:20px;font-weight:900;color:#79caff}.empty{text-align:center;padding:24px 10px;color:var(--muted)}#map{height:300px;border-radius:14px;border:1px solid #29415c;overflow:hidden;background:#102136}.map-note{font-size:11px;color:var(--muted);margin-top:8px}.map-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:9px;font-size:12px;color:#dce8f5}.map-legend span{display:inline-flex;align-items:center;gap:6px}.map-key{width:25px;height:25px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;font-weight:1000;color:#fff;border:2px solid #fff;box-shadow:0 2px 8px #0008}.map-key.a{background:#13a879}.map-key.b{background:#e5485d}.leaflet-div-icon.mx-point{background:transparent;border:0}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.logout{padding:9px 12px}.push-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:13px}.push-controls button{min-width:190px}.push-controls span{flex:1;min-width:160px}.notice{padding:12px;border-radius:12px;background:#332915;border:1px solid #66501e;color:#ffdf91;font-size:12px;line-height:1.5}.error{color:#ff9eaa;font-size:12px;margin-top:8px;min-height:16px}.footer{text-align:center;color:#647991;font-size:11px;margin-top:25px}@media(min-width:650px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-main{display:grid;grid-template-columns:1.1fr .9fr;gap:13px;align-items:start}.grid-main .card{margin:0}.wrap{padding-top:28px}}
+
+/* === MotoXpress GPS avanzado: capa visual de diseño (sin lógica GPS nueva) === */
+.gps-design-card{padding:15px}
+.gps-map-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.gps-map-heading .title{margin-bottom:4px}
+.gps-design-tag{flex:none;border:1px solid #31577c;background:#102b46;color:#8bd4ff;border-radius:999px;padding:7px 10px;font-size:10px;font-weight:900;letter-spacing:.5px}
+.gps-map-shell{position:relative;border-radius:16px;overflow:hidden;background:#e9eef3;border:1px solid #344b64}
+#map{height:clamp(340px,52vh,540px);border:0;border-radius:0;background:#e9eef3}
+.gps-map-overlay-note{position:absolute;z-index:500;left:12px;top:12px;background:#0c1b2ddd;color:#f5f8fc;border:1px solid #45617d;border-radius:11px;padding:8px 10px;font-size:11px;font-weight:800;box-shadow:0 4px 16px #0002;pointer-events:none}
+.gps-map-overlay-note span{color:#8fd5ff}
+.gps-map-controls{position:absolute;z-index:650;right:12px;top:12px;display:flex;flex-direction:column;gap:8px}
+.gps-map-control{background:#0c1b2deF;color:#f5f8fc;border:1px solid #45617d;border-radius:11px;padding:10px 12px;font-size:11px;font-weight:900;box-shadow:0 4px 16px #0003;min-width:112px}
+.gps-map-control.active{border-color:#1688ff;background:#0c3155;color:#a9dcff}
+.leaflet-div-icon.mx-driver-icon{background:transparent;border:0}
+.mx-driver-pin{width:42px;height:42px;border:3px solid #fff;border-radius:50%;background:linear-gradient(145deg,#1688ff,#0756b4);display:grid;place-items:center;color:#fff;font-size:22px;box-shadow:0 3px 13px #001a35aa}
+
+.gps-map-bottom{background:linear-gradient(145deg,#13243a,#0b1727);border:1px solid #2b4059;border-top:0;border-radius:0 0 16px 16px;padding:14px}
+.gps-trip-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.gps-trip-customer{display:flex;align-items:center;gap:10px;min-width:0}
+.gps-customer-avatar{width:40px;height:40px;flex:none;border-radius:13px;display:grid;place-items:center;background:#183c5e;border:1px solid #32638d;font-size:19px}
+.gps-customer-meta{min-width:0}
+.gps-customer-meta strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gps-customer-meta span{display:block;color:#9aabc0;font-size:11px;margin-top:3px}
+.gps-live-chip{font-size:10px;font-weight:900;color:#ffdc82;background:#443719;border:1px solid #6b5424;padding:6px 8px;border-radius:999px;white-space:nowrap}
+.gps-live-chip[data-state=active]{color:#6ff0bf;background:#103b32;border-color:#246d59}.gps-live-chip[data-state=error]{color:#ff9dab;background:#481f2b;border-color:#773344}.gps-live-chip[data-state=off]{color:#aab8c8;background:#263447;border-color:#3b5068}
+.gps-trip-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gps-metric{background:#091625;border:1px solid #263b54;border-radius:12px;padding:11px 9px;min-width:0}
+.gps-metric span{display:block;color:#91a6bd;font-size:10px;font-weight:800;letter-spacing:.3px;text-transform:uppercase}
+.gps-metric strong{display:block;color:#f4f8fc;font-size:19px;margin-top:5px;white-space:nowrap}
+.gps-metric small{display:block;color:#8fa3b9;font-size:10px;margin-top:2px}
+.gps-status-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.gps-status-box{background:#102036;border:1px solid #2a405a;border-radius:11px;padding:9px 10px;color:#c6d5e5;font-size:11px;line-height:1.4}
+.gps-status-box b{display:block;color:#f4f7fb;font-size:10px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:3px}
+.gps-map-legend{display:flex;gap:12px;flex-wrap:wrap;margin:11px 2px 0;font-size:11px;color:#dce8f5}
+.gps-map-legend span{display:inline-flex;align-items:center;gap:6px}
+.gps-legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 1px 5px #0006}
+.gps-legend-dot.driver{background:#1688ff}
+.gps-legend-dot.customer{background:#f4b942}
+.gps-legend-line{width:19px;height:4px;border-radius:5px;background:#1688ff;display:inline-block}
+.gps-design-disclaimer{margin-top:10px;color:#8fa3b9;font-size:10px;line-height:1.45}
+@media(max-width:420px){
+ .gps-design-card{padding:11px}
+ .gps-map-heading{align-items:center}
+ .gps-design-tag{font-size:9px;padding:6px 7px}
+ .gps-trip-metrics{gap:6px}
+ .gps-metric{padding:10px 7px}
+ .gps-metric strong{font-size:17px}
+ .gps-status-grid{grid-template-columns:1fr}
+}
+
+
+/* GPS avanzado integral: salud, controles y modo de prueba */
+.gps-extra-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.gps-extra-controls button,.gps-extra-controls a{flex:1;min-width:135px;text-align:center;text-decoration:none}
+.gps-extra-panel{margin-top:12px;padding:12px;border:1px solid #29415c;border-radius:13px;background:#0a1726}
+.gps-extra-panel summary{font-weight:900;font-size:12px;cursor:pointer;color:#b9dfff}
+.gps-extra-panel p{font-size:11px;color:#9aabc0;line-height:1.5}
+.gps-extra-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px}
+.gps-extra-row button{padding:9px 11px;border-radius:10px;background:#20334b;color:#fff;font-size:11px}
+.gps-extra-row button.warn{background:#704d17}
+.gps-extra-row button:disabled{opacity:.45;cursor:not-allowed}
+.gps-sim-badge{display:none;margin-top:8px;padding:8px 10px;border-radius:9px;background:#4a3815;color:#ffdc82;font-size:11px;font-weight:900}
+.gps-sim-badge.on{display:block}
+.gps-status-box.warn{border-color:#76561e;background:#302613}
+.gps-status-box.bad{border-color:#713044;background:#321722}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand"><div class="logo">🏍️</div><div><h1>MOTOXPRESS</h1><p>Panel privado del conductor · Perico</p></div><div class="tag">ACCESO PRIVADO</div></header>
+
+  <section id="loginCard" class="card">
+    <div class="eyebrow">Área exclusiva del conductor</div><div class="title">Iniciar sesión</div>
+    <p class="muted small">Ingresá con el correo y la contraseña que registraste en Supabase.</p>
+    <label class="small" for="email">Correo electrónico</label><input id="email" class="field" type="email" autocomplete="username" placeholder="tu correo">
+    <label class="small" for="password">Contraseña</label><input id="password" class="field" type="password" autocomplete="current-password" placeholder="Tu contraseña">
+    <button id="loginBtn" class="primary">ENTRAR AL PANEL</button><div id="loginError" class="error"></div>
+  </section>
+
+  <main id="dashboard" class="hidden">
+    <section class="card">
+      <div class="topline"><div><div class="eyebrow">Conductor conectado</div><div class="title" style="margin-bottom:2px">Hola, Angel 👋</div><div class="muted small">Perico, Jujuy · Gilera Smash 110 azul</div></div><button id="logoutBtn" class="secondary logout">Salir</button></div>
+      <div class="topline" style="margin-top:13px"><span id="connection" class="pill yellow">Conectando…</span><span class="muted small" id="clock"></span></div>
+      <div id="gpsStatus" class="muted small" style="margin-top:10px">GPS del viaje: inactivo · al iniciar, permití la ubicación y mantené el panel abierto</div>
+      <div class="push-controls"><button id="pushBtn" class="secondary" type="button">🔔 Activar notificaciones</button><span id="pushStatus" class="muted small" aria-live="polite">Notificaciones: pendientes de configuración</span></div>
+    </section>
+
+    <section class="card">
+      <div class="eyebrow">Resumen de hoy</div><div class="title">Tus números</div>
+      <div class="stats">
+        <div class="stat"><span>Viajes completados</span><strong id="statTrips">0</strong><span>Hoy</span></div>
+        <div class="stat"><span>Ganancias</span><strong id="statMoney">$0</strong><span>Según importe cotizado</span></div>
+        <div class="stat"><span>Pendientes</span><strong id="statPending">0</strong><span>Por responder</span></div>
+        <div class="stat"><span>En curso</span><strong id="statActive">0</strong><span>Aceptados / en camino</span></div>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <section class="card"><div class="section-head"><div><div class="eyebrow">Atención inmediata</div><div class="title">Solicitudes de viaje</div></div><span class="pill green">EN VIVO</span></div><div id="requests"><div class="empty">Cargando solicitudes…</div></div></section>
+      <section class="card gps-design-card">
+          <div class="gps-map-heading">
+            <div><div class="eyebrow">Navegación inteligente</div><div class="title">GPS del viaje</div><div class="muted small">Mapa principal · conductor y cliente</div></div>
+            <span class="gps-design-tag">GPS AVANZADO · INTEGRAL</span>
+          </div>
+          <div class="gps-map-shell">
+            <div id="map"></div>
+            <div class="gps-map-overlay-note">🏍️ <span>Vista de navegación</span></div>
+            <div class="gps-map-controls">
+              <button id="gpsRecenterBtn" class="gps-map-control active" type="button" aria-label="Volver a centrar el mapa">◎ Centrar moto</button>
+            </div>
+          </div>
+          <div class="gps-map-bottom">
+            <div class="gps-trip-head">
+              <div class="gps-trip-customer">
+                <div class="gps-customer-avatar">📍</div>
+                <div class="gps-customer-meta"><strong id="gpsTripCustomerName">Información del cliente</strong><span id="gpsTripCustomerSub">Los datos aparecerán al seleccionar un viaje</span><div id="gpsCustomerActions" class="gps-extra-row"></div></div>
+              </div>
+              <span class="gps-live-chip" id="gpsLiveChip" data-state="waiting" aria-live="polite">ESPERANDO GPS</span>
+            </div>
+            <div class="gps-trip-metrics">
+              <div class="gps-metric"><span>Distancia</span><strong id="gpsDistance">--</strong><small>Trayecto restante</small></div>
+              <div class="gps-metric"><span>Tiempo</span><strong id="gpsDuration">--</strong><small>Estimación de llegada</small></div>
+              <div class="gps-metric"><span>Llegada</span><strong id="gpsArrival">--:--</strong><small>Hora aproximada</small></div>
+            </div>
+            <div class="gps-status-grid">
+              <div class="gps-status-box"><b>Estado del conductor</b><span id="gpsDriverState">Esperando ubicación GPS</span></div>
+              <div class="gps-status-box"><b>Navegación</b><span id="gpsNavigationState">Seleccioná un viaje para comenzar</span></div>
+            </div>
+            <div id="customerLocationStatus" class="map-note" aria-live="polite">La ubicación compartida del cliente aparecerá aquí al abrir un viaje.</div>
+            <div class="gps-extra-controls">
+              <button id="gpsGoogleMapsBtn" class="secondary" type="button" disabled>↗ Abrir Google Maps</button>
+              <button id="gpsRetryBtn" class="secondary" type="button">↻ Reintentar GPS</button>
+              <button id="gpsMuteBtn" class="secondary" type="button" aria-pressed="false">🔊 Alertas activadas</button>
+            </div>
+            <div id="gpsSimulationBadge" class="gps-sim-badge">MODO DE PRUEBA ACTIVO · No se envían ubicaciones simuladas a Supabase</div>
+            <details class="gps-extra-panel" id="gpsSimulationPanel">
+              <summary>🧪 Herramientas de prueba GPS</summary>
+              <p>La simulación mueve un marcador local y prueba rutas, desvíos y alertas. Nunca llama al RPC de ubicación ni guarda posiciones ficticias.</p>
+              <div class="gps-extra-row">
+                <button id="gpsSimStartBtn" type="button">Iniciar simulación</button>
+                <button id="gpsSimDeviationBtn" type="button">Simular desvío</button>
+                <button id="gpsSimLossBtn" class="warn" type="button">Simular pérdida GPS</button>
+                <button id="gpsSimRecoverBtn" type="button" disabled>Recuperar GPS</button>
+                <button id="gpsSimStopBtn" type="button" disabled>Detener prueba</button>
+              </div>
+              <div id="gpsSimulationStatus" class="small muted" style="margin-top:9px" aria-live="polite">Simulación apagada.</div>
+            </details>
+            <div class="gps-extra-panel">
+              <div class="gps-status-grid">
+                <div id="gpsAccuracyBox" class="gps-status-box"><b>Precisión GPS</b><span id="gpsAccuracyState">Sin datos</span></div>
+                <div id="gpsUpdateBox" class="gps-status-box"><b>Última actualización</b><span id="gpsUpdateState">Esperando señal</span></div>
+              </div>
+              <div class="gps-extra-row"><span id="gpsTripStage" class="small muted">Etapa: sin viaje seleccionado</span></div>
+            </div>
+          </div>
+          <div class="gps-map-legend">
+            <span><i class="gps-legend-dot driver"></i> Conductor</span>
+            <span><i class="gps-legend-dot customer"></i> Cliente</span>
+            <span><i class="gps-legend-line"></i> Ruta</span>
+            <span><i class="map-key b">B</i> Destino</span>
+          </div>
+          <div class="gps-design-disclaimer">Las estimaciones dependen de GPS, calles y servicio de rutas; no contemplan el tránsito en vivo. Respetá siempre las condiciones reales del tránsito.</div>
+          <div class="map-note">Antes de iniciar: ruta hacia el cliente. Después de «Iniciar viaje»: ruta hacia el destino.</div>
+        </section>
+    </div>
+
+    <section class="card"><div class="section-head"><div><div class="eyebrow">Actividad reciente</div><div class="title">Historial de viajes</div></div><button id="refreshBtn" class="secondary">Actualizar</button></div><div id="history"><div class="empty">Todavía no hay viajes registrados.</div></div></section>
+    <div class="notice">Las ganancias se calculan con el importe cotizado guardado en cada solicitud completada. Antes de usarlo para contabilidad, verificá que ese importe coincida con lo efectivamente cobrado.</div>
+  </main>
+  <div class="footer">MotoXpress · Panel privado · No compartas tus credenciales.</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://hcychaqmkavnpmjndthy.supabase.co';
+const SUPABASE_KEY='sb_publishable_abA8zuXzz7nZhKIEVO288g_PGo8z1y_';
+// Clave pública VAPID: reemplazar al configurar Web Push. Nunca colocar aquí la clave privada.
+const VAPID_PUBLIC_KEY='BJJflDMNmxT_BIyV-yTWlUKwh4n6itA-hiR0ZU2c4sR83u3RPaMzmWUupF06r4yfILKjb7ahFZRb6tZLeV09dH8';
+// Inicialización protegida: si el CDN de Supabase no carga, el panel debe mostrar un error y no quedar con un botón mudo.
+const supabaseReady=!!(window.supabase&&typeof window.supabase.createClient==='function');
+const db=supabaseReady?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+let currentUser=null, realtime=null, map=null, markers=[], routeLayer=null, rides=[], historyRides=[];
+let realtimeLoadQueue=Promise.resolve();
+let customerLocationChannel=null, customerLiveMarker=null, customerAccuracyCircle=null, selectedRideId=null, customerLocationLatestAt=0, customerLocationLastRow=null;
+let driverGpsWatchId=null, driverGpsRideId=null, driverGpsLastSentAt=0;
+let driverLiveMarker=null, driverAccuracyCircle=null, driverFollowEnabled=true, driverLastPosition=null;
+let activeMapRide=null, gpsRouteRequestId=0, gpsRouteLastOrigin=null, gpsRouteLastAt=0, driverGpsSyncEnabled=false;
+
+let driverGpsPendingPosition=null, driverGpsSending=false, driverGpsTimer=null, driverGpsBlockedRideId=null;
+// Estado GPS avanzado integral
+let gpsRouteCoordinates=[], gpsTrailLayer=null, gpsTrailPoints=[], gpsLastAccepted=null, gpsLastSeenAt=0;
+let gpsHealthTimer=null, gpsLastAlertKey='', gpsAlertsMuted=false, gpsLastOffRouteAt=0, gpsLastDeviationAlertAt=0;
+let gpsLastValidPosition=null, gpsSimulation=null, gpsSimulationTimer=null, gpsSimulationIndex=0, gpsSimulationPaused=false;
+let gpsVisibilityHiddenAt=0, gpsRouteTargetKey='', gpsLastCustomerPoint=null, gpsCustomerStale=false;
+let gpsCurrentRouteDistance=0, gpsCurrentRouteDuration=0, gpsCurrentRouteIsDestination=false;
+let gpsLastServerSyncAt=0, gpsLastMotionAt=0, gpsBackgroundWarningShown=false;
+
+let pushRegistration=null, pushSubscription=null, pushBusy=false, pushStored=false;
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(Number(n||0));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const statusLabel={pending:'Pendiente',accepted:'Aceptado',en_route:'En curso',completed:'Completado',rejected:'Rechazado',cancelled:'Cancelado'};
+function setDriverFollow(enabled){
+  driverFollowEnabled=!!enabled;
+  const button=$('gpsRecenterBtn');
+  if(button){
+    button.classList.toggle('active',driverFollowEnabled);
+    button.textContent=driverFollowEnabled?'◎ Siguiendo moto':'◎ Centrar moto';
+    button.setAttribute('aria-pressed',String(driverFollowEnabled));
+  }
+  if(driverFollowEnabled&&driverLastPosition&&map){
+    map.panTo([driverLastPosition.latitude,driverLastPosition.longitude],{animate:true,duration:.45});
+  }
+}
+function driverPositionIcon(){
+  return L.divIcon({className:'mx-driver-icon',html:'<div class="mx-driver-pin">🏍️</div>',iconSize:[42,42],iconAnchor:[21,21]});
+}
+function updateDriverMapPosition(coords){
+  if(!map||!coords)return;
+  const lat=Number(coords.latitude),lng=Number(coords.longitude);
+  if(!Number.isFinite(lat)||!Number.isFinite(lng)||lat < -90||lat > 90||lng < -180||lng > 180)return;
+  const point=[lat,lng];
+  const now=Date.now();
+  const previous=gpsLastAccepted;
+  const accuracy=Number(coords.accuracy);
+  if(Number.isFinite(accuracy)&&accuracy>150&&!gpsSimulation){setGpsNavigationState('GPS impreciso · esperando una lectura mejor');return;}
+  if(previous&&!gpsSimulation){
+    const elapsed=Math.max(.5,(now-previous.at)/1000),meters=haversineMeters([previous.lat,previous.lng],point);
+    const speed=meters/elapsed;
+    // Umbral amplio para no descartar desplazamientos legítimos en moto.
+    if(speed>70){console.warn('[MotoXpress GPS] Salto GPS sospechoso ignorado:',Math.round(speed*3.6),'km/h');setGpsNavigationState('Lectura GPS sospechosa ignorada · esperando otra posición');return;}
+    if(meters>8)gpsLastMotionAt=now;
+  }
+  gpsLastAccepted={lat,lng,at:now};gpsLastSeenAt=now;
+  if(gpsLastAlertKey==='gps-lost'){gpsLastAlertKey='';triggerGpsAlert('gps-recovered','Se recuperó la señal GPS.');}
+  driverLastPosition={latitude:lat,longitude:lng,accuracy};
+  gpsLastValidPosition={...driverLastPosition};
+  addGpsTrailPoint(point);
+  if(!driverLiveMarker){
+    driverLiveMarker=L.marker(point,{icon:driverPositionIcon(),zIndexOffset:1000,keyboard:false}).addTo(map).bindPopup('<b>Tu ubicación</b><br>Posición GPS del conductor');
+  }else driverLiveMarker.setLatLng(point);
+  if(Number.isFinite(accuracy)&&accuracy>0){
+    if(driverAccuracyCircle)driverAccuracyCircle.setLatLng(point).setRadius(Math.max(5,accuracy));
+    else driverAccuracyCircle=L.circle(point,{radius:Math.max(5,accuracy),color:'#1688ff',weight:1.5,fillColor:'#1688ff',fillOpacity:.10}).addTo(map);
+  }else if(driverAccuracyCircle){map.removeLayer(driverAccuracyCircle);driverAccuracyCircle=null}
+  if(driverFollowEnabled)map.panTo(point,{animate:true,duration:.45});
+  const driverState=$('gpsDriverState');if(driverState)driverState.textContent=Number.isFinite(accuracy)?`GPS activo · precisión ±${Math.round(accuracy)} m`:'GPS activo';
+  setGpsLiveChip('active','GPS ACTIVO');
+  updateGpsHealthUI();setGoogleMapsLink();
+  if(activeMapRide){checkRouteDeviation(point);refreshDynamicRoute(false);}
+}
+function setGpsMetrics(distanceKm=null,durationMinutes=null){
+  const distance=$('gpsDistance'),duration=$('gpsDuration'),arrival=$('gpsArrival');
+  if(distance)distance.textContent=Number.isFinite(distanceKm)?(distanceKm<1?Math.round(distanceKm*1000)+' m':distanceKm.toFixed(1)+' km'):'--';
+  if(duration)duration.textContent=Number.isFinite(durationMinutes)?Math.max(1,Math.round(durationMinutes))+' min':'--';
+  if(arrival){
+    if(Number.isFinite(durationMinutes)){
+      const eta=new Date(Date.now()+durationMinutes*60000);
+      arrival.textContent=eta.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
+    }else arrival.textContent='--:--';
+  }
+}
+function setGpsNavigationState(message){const el=$('gpsNavigationState');if(el)el.textContent=message;}
+function haversineMeters(a,b){
+  const rad=v=>v*Math.PI/180,R=6371000;
+  const dLat=rad(b[0]-a[0]),dLng=rad(b[1]-a[1]);
+  const x=Math.sin(dLat/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dLng/2)**2;
+  return 2*R*Math.asin(Math.sqrt(x));
+}
+function routePointDistanceMeters(point, a, b){
+  const lat0=(point[0]+a[0]+b[0])/3*Math.PI/180;
+  const scaleX=111320*Math.cos(lat0),scaleY=110540;
+  const px=point[1]*scaleX,py=point[0]*scaleY,ax=a[1]*scaleX,ay=a[0]*scaleY,bx=b[1]*scaleX,by=b[0]*scaleY;
+  const dx=bx-ax,dy=by-ay,den=dx*dx+dy*dy;
+  const t=den?Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/den)):0;
+  return Math.hypot(px-(ax+t*dx),py-(ay+t*dy));
+}
+function distanceToCurrentRoute(point){
+  if(!gpsRouteCoordinates||gpsRouteCoordinates.length<2)return Infinity;
+  let best=Infinity;
+  for(let i=1;i<gpsRouteCoordinates.length;i++)best=Math.min(best,routePointDistanceMeters(point,gpsRouteCoordinates[i-1],gpsRouteCoordinates[i]));
+  return best;
+}
+function updateTripStage(){
+  const el=$('gpsTripStage');if(!el)return;
+  if(!activeMapRide){el.textContent='Etapa: sin viaje seleccionado';return;}
+  if(activeMapRide.status==='en_route'){el.textContent='Etapa: viaje iniciado · rumbo al destino';return;}
+  if(gpsCurrentRouteDistance>0&&gpsCurrentRouteDistance<150){el.textContent='Etapa: cerca del cliente';triggerGpsAlert('near-customer','Estás cerca del punto de recogida.');return;}
+  if(gpsCurrentRouteDistance>0&&gpsCurrentRouteDistance<250){el.textContent='Etapa: aproximándote al cliente';return;}
+  el.textContent='Etapa: en camino a recoger al cliente';
+}
+function triggerGpsAlert(key,message){
+  if(gpsAlertsMuted||gpsLastAlertKey===key)return;
+  gpsLastAlertKey=key;
+  try{
+    if('vibrate' in navigator)navigator.vibrate([120,60,120]);
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(AudioCtx){const ctx=new AudioCtx(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.connect(gain);gain.connect(ctx.destination);osc.frequency.value=key==='gps-lost'?440:760;gain.gain.value=.045;osc.start();osc.stop(ctx.currentTime+.16);osc.onended=()=>ctx.close();}
+  }catch(e){console.info('[MotoXpress GPS] Audio no disponible:',e)}
+  setGpsNavigationState(message);
+}
+function updateGpsHealthUI(){
+  const now=Date.now(),age=gpsLastSeenAt?Math.floor((now-gpsLastSeenAt)/1000):null;
+  const update=$('gpsUpdateState'),accuracy=$('gpsAccuracyState'),box=$('gpsUpdateBox'),accBox=$('gpsAccuracyBox');
+  if(update)update.textContent=age===null?'Esperando señal':age>20?`Sin actualización hace ${age} s`:age>7?`Hace ${age} s · señal demorada`:`Hace ${age} s · reciente`;
+  if(box)box.className='gps-status-box'+(age===null||age>20?' bad':age>7?' warn':'');
+  const acc=driverLastPosition&&Number(driverLastPosition.accuracy);
+  if(accuracy)accuracy.textContent=Number.isFinite(acc)&&acc>0?`±${Math.round(acc)} metros`:'Sin datos de precisión';
+  if(accBox)accBox.className='gps-status-box'+(Number.isFinite(acc)&&acc>80?' warn':'');
+  if(age!==null&&age>20&&!gpsSimulation){
+    const el=$('gpsDriverState');if(el)el.textContent='GPS sin actualización · revisá señal y permisos';
+    setGpsLiveChip('error','GPS SIN SEÑAL');
+    triggerGpsAlert('gps-lost','Se perdió la actualización GPS. Revisá la señal.');
+  }
+}
+function addGpsTrailPoint(point){
+  if(!map||!point)return;
+  const last=gpsTrailPoints[gpsTrailPoints.length-1];
+  if(last&&haversineMeters(last,point)<8)return;
+  gpsTrailPoints.push(point);
+  if(gpsTrailPoints.length>1500)gpsTrailPoints.shift();
+  if(gpsTrailLayer)gpsTrailLayer.setLatLngs(gpsTrailPoints);
+  else gpsTrailLayer=L.polyline(gpsTrailPoints,{color:'#22c58b',weight:4,opacity:.72,dashArray:'7 7'}).addTo(map);
+}
+function setGoogleMapsLink(){
+  const btn=$('gpsGoogleMapsBtn');if(!btn)return;
+  const ride=activeMapRide;if(!ride){btn.disabled=true;return;}
+  const dest=ride.status==='en_route'?[Number(ride.destination_lat),Number(ride.destination_lng)]:[Number(ride.origin_lat),Number(ride.origin_lng)];
+  if(!dest.every(Number.isFinite)){btn.disabled=true;return;}
+  btn.disabled=false;
+  btn.onclick=()=>{
+    const origin=driverLastPosition?`${driverLastPosition.latitude},${driverLastPosition.longitude}`:'';
+    const url=`https://www.google.com/maps/dir/?api=1&destination=${dest[0]},${dest[1]}${origin?'&origin='+encodeURIComponent(origin):''}&travelmode=driving`;
+    window.open(url,'_blank','noopener');
+  };
+}
+async function refreshDynamicRoute(force=false){
+  const ride=activeMapRide;if(!ride||!map)return;
+  const targetIsDestination=ride.status==='en_route';
+  const target=targetIsDestination?[Number(ride.destination_lat),Number(ride.destination_lng)]:[Number(ride.origin_lat),Number(ride.origin_lng)];
+  if(!target.every(Number.isFinite)){setGpsNavigationState('Faltan coordenadas del punto de navegación');return;}
+  const origin=driverLastPosition?[driverLastPosition.latitude,driverLastPosition.longitude]:null;
+  if(!origin){setGpsNavigationState('Esperando una ubicación GPS válida');return;}
+  const targetKey=ride.id+':'+(targetIsDestination?'destination':'pickup');
+  if(gpsRouteTargetKey!==targetKey){gpsRouteTargetKey=targetKey;gpsRouteLastOrigin=null;force=true;}
+  const moved=gpsRouteLastOrigin?haversineMeters(gpsRouteLastOrigin,origin):Infinity;
+  if(!force&&moved<45&&Date.now()-gpsRouteLastAt<20000)return;
+  gpsRouteLastOrigin=origin;gpsRouteLastAt=Date.now();
+  const requestId=++gpsRouteRequestId;
+  setGpsNavigationState(targetIsDestination?'Calculando ruta al destino…':'Calculando ruta hacia el cliente…');
+  try{
+    const url=`https://router.project-osrm.org/route/v1/driving/${origin[1]},${origin[0]};${target[1]},${target[0]}?overview=full&geometries=geojson`;
+    const response=await fetch(url,{headers:{'Accept':'application/json'}});
+    if(!response.ok)throw new Error('Servicio de rutas '+response.status);
+    const result=await response.json();
+    if(requestId!==gpsRouteRequestId||!activeMapRide||activeMapRide.id!==ride.id)return;
+    const route=result.routes?.[0];if(!route)throw new Error('No se encontró un recorrido por calles');
+    if(routeLayer)map.removeLayer(routeLayer);
+    routeLayer=L.geoJSON(route.geometry,{style:{color:'#1688ff',weight:6,opacity:.92}}).addTo(map);
+    gpsRouteCoordinates=(route.geometry.coordinates||[]).map(c=>[c[1],c[0]]);
+    gpsCurrentRouteDistance=route.distance;gpsCurrentRouteDuration=route.duration;gpsCurrentRouteIsDestination=targetIsDestination;
+    setGpsMetrics(route.distance/1000,route.duration/60);setGoogleMapsLink();updateTripStage();
+    setGpsNavigationState(targetIsDestination?'Ruta activa hacia el destino':'Ruta activa hacia el punto de recogida');
+  }catch(error){
+    if(requestId!==gpsRouteRequestId)return;
+    console.warn('[MotoXpress GPS] No se pudo actualizar la ruta:',error);
+    setGpsNavigationState('Ruta no disponible. La ubicación sigue activa; se reintentará.');
+  }
+}
+function checkRouteDeviation(point){
+  if(!gpsRouteCoordinates.length||!activeMapRide||gpsSimulationPaused)return;
+  const offRoute=distanceToCurrentRoute(point);
+  if(offRoute>110&&Date.now()-gpsLastOffRouteAt>12000){
+    gpsLastOffRouteAt=Date.now();
+    setGpsNavigationState(`Desvío detectado (${Math.round(offRoute)} m). Recalculando…`);
+    triggerGpsAlert('route-deviation','Te desviaste de la ruta. Recalculando recorrido.');
+    refreshDynamicRoute(true);
+  }else if(offRoute<55){gpsLastAlertKey='';}
+}
+
+function initMap(){
+  if(map)return;
+  map=L.map('map',{zoomControl:true}).setView([-24.3826,-65.4076],14);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
+  map.on('dragstart',()=>{if(driverFollowEnabled)setDriverFollow(false)});
+  const recenter=$('gpsRecenterBtn');
+  if(recenter)recenter.addEventListener('click',()=>{
+    if(driverLastPosition){setDriverFollow(true)}
+    else setDriverGpsStatus('Esperando la primera ubicación GPS para centrar el mapa.',false);
+  });
+  setTimeout(()=>map.invalidateSize(),250);
+}
+function clearMap(){markers.forEach(m=>map.removeLayer(m));markers=[];if(routeLayer){map.removeLayer(routeLayer);routeLayer=null}if(gpsTrailLayer){map.removeLayer(gpsTrailLayer);gpsTrailLayer=null}gpsTrailPoints=[];gpsRouteCoordinates=[];gpsRouteTargetKey='';if(customerLiveMarker){map.removeLayer(customerLiveMarker);customerLiveMarker=null}if(customerAccuracyCircle){map.removeLayer(customerAccuracyCircle);customerAccuracyCircle=null}customerLocationLatestAt=0;gpsCustomerStale=false}
+function pointIcon(letter,kind){return L.divIcon({className:'mx-point',html:`<span class="map-key ${kind}">${letter}</span>`,iconSize:[29,29],iconAnchor:[14,14],popupAnchor:[0,-14]})}
+function setCustomerLocationStatus(message,active=false){
+  const el=$('customerLocationStatus');
+  if(!el)return;
+  el.textContent=message;
+  el.style.color=active?'#6ff0bf':'#9aabc0';
+}
+function refreshCustomerLocationFreshness(){
+  const row=customerLocationLastRow;
+  if(!row||!row.is_sharing||!row.updated_at)return;
+  const updatedAt=new Date(row.updated_at);
+  const age=Math.max(0,Math.floor((Date.now()-updatedAt.getTime())/1000));
+  const time=updatedAt.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const accuracy=Number(row.accuracy_m);
+  gpsCustomerStale=age>30;
+  if(customerLiveMarker&&age>30)customerLiveMarker.setStyle({fillColor:'#9aa7b5',color:'#fff'});
+  else if(customerLiveMarker&&age<=30)customerLiveMarker.setStyle({fillColor:'#F4B942',color:'#fff'});
+  setCustomerLocationStatus(age>30?`Última ubicación del cliente: ${time} (hace ${age} s). Puede estar desactualizada; esperando actualización…`:`Cliente en vivo · ubicación actualizada ${time}${Number.isFinite(accuracy)&&accuracy>0?` · precisión aprox. ${Math.round(accuracy)} m`:''}.`,age<=30);
+}
+function renderCustomerLocation(row){
+  if(!row||row.ride_id!==selectedRideId)return;
+  const updatedAt=row.updated_at?new Date(row.updated_at):null;
+  const stamp=updatedAt&&!Number.isNaN(updatedAt.getTime())?updatedAt.getTime():0;
+  if(stamp&&stamp<customerLocationLatestAt)return;
+  if(stamp)customerLocationLatestAt=stamp;
+  customerLocationLastRow=row;
+  const lat=Number(row.lat),lng=Number(row.lng);
+  const hasPoint=Number.isFinite(lat)&&Number.isFinite(lng)&&lat>=-90&&lat<=90&&lng>=-180&&lng<=180;
+  if(!row.is_sharing){
+    gpsCustomerStale=true;
+    triggerGpsAlert('customer-stopped-sharing','El cliente dejó de compartir su ubicación. Se conserva la última posición conocida.');
+    if(hasPoint&&!customerLiveMarker){
+      customerLiveMarker=L.circleMarker([lat,lng],{radius:10,color:'#fff',weight:3,fillColor:'#9aa7b5',fillOpacity:1}).addTo(map).bindPopup('<b>Última ubicación conocida</b><br>El cliente dejó de compartir');
+    }
+    setCustomerLocationStatus('El cliente dejó de compartir. Se conserva su última ubicación conocida como referencia; puede estar desactualizada.');
+    if(customerLiveMarker){customerLiveMarker.setStyle({fillColor:'#9aa7b5',color:'#fff'});customerLiveMarker.bindPopup('<b>Última ubicación conocida</b><br>El cliente dejó de compartir');}
+    if(customerAccuracyCircle)customerAccuracyCircle.setStyle({color:'#9aa7b5',fillColor:'#9aa7b5'});
+    return;
+  }
+  gpsCustomerStale=false;
+  if(!hasPoint)return;
+  const point=[lat,lng];
+  if(!customerLiveMarker){
+    customerLiveMarker=L.circleMarker(point,{radius:10,color:'#fff',weight:3,fillColor:'#F4B942',fillOpacity:1}).addTo(map).bindPopup('<b>Cliente</b><br>Ubicación compartida en vivo');
+  }else customerLiveMarker.setLatLng(point);
+  if(!map.getBounds().contains(point))map.panTo(point,{animate:true,duration:.5});
+  const accuracy=Number(row.accuracy_m);
+  if(Number.isFinite(accuracy)&&accuracy>0){
+    if(customerAccuracyCircle)customerAccuracyCircle.setLatLng(point).setRadius(Math.max(10,accuracy));
+    else customerAccuracyCircle=L.circle(point,{radius:Math.max(10,accuracy),color:'#F4B942',weight:1,fillColor:'#F4B942',fillOpacity:.10}).addTo(map);
+  }else if(customerAccuracyCircle){map.removeLayer(customerAccuracyCircle);customerAccuracyCircle=null}
+  refreshCustomerLocationFreshness();
+}
+async function watchCustomerLocation(rideId){
+  if(customerLocationChannel){await db.removeChannel(customerLocationChannel);customerLocationChannel=null}
+  selectedRideId=rideId;
+  customerLocationLatestAt=0;
+  customerLocationLastRow=null;
+  if(customerLiveMarker){map.removeLayer(customerLiveMarker);customerLiveMarker=null}
+  if(customerAccuracyCircle){map.removeLayer(customerAccuracyCircle);customerAccuracyCircle=null}
+  setCustomerLocationStatus('Consultando si el cliente comparte su ubicación…');
+  customerLocationChannel=db.channel('customer-location-'+rideId)
+    .on('postgres_changes',{event:'*',schema:'public',table:'customer_live_locations',filter:'ride_id=eq.'+rideId},payload=>{
+      const row=payload.new&&Object.keys(payload.new).length?payload.new:null;
+      if(row)renderCustomerLocation(row);
+    })
+    .subscribe((status)=>{
+      if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')setCustomerLocationStatus('No se pudo conectar al seguimiento de ubicación del cliente.');
+    });
+  const {data,error}=await db.from('customer_live_locations').select('ride_id,lat,lng,accuracy_m,is_sharing,updated_at').eq('ride_id',rideId).maybeSingle();
+  if(error){console.warn('[MotoXpress] No se pudo consultar la ubicación del cliente:',error);setCustomerLocationStatus('No se pudo consultar la ubicación compartida del cliente.');return}
+  if(selectedRideId!==rideId)return;
+  if(data)renderCustomerLocation(data);
+  else setCustomerLocationStatus('El cliente todavía no está compartiendo su ubicación.');
+}
+async function showRideMap(r){
+  initMap();clearMap();
+  activeMapRide=r;gpsRouteLastOrigin=null;gpsRouteLastAt=0;gpsRouteRequestId++;gpsRouteTargetKey='';gpsLastAlertKey='';
+  setGpsMetrics();setGoogleMapsLink();updateTripStage();
+  const name=$('gpsTripCustomerName'),sub=$('gpsTripCustomerSub');
+  if(name)name.textContent=r.customer_name||'Cliente';
+  if(sub)sub.textContent=[r.customer_phone,r.origin_label].filter(Boolean).join(' · ')||'Datos del viaje';
+  const customerActions=$('gpsCustomerActions');
+  if(customerActions){
+    const phone=String(r.customer_phone||'').replace(/[^0-9+]/g,'');
+    const wa=phone.replace(/\D/g,'');
+    customerActions.innerHTML=phone?`<a class="gps-extra-row" style="color:#9bd8ff;font-size:11px" href="tel:${esc(phone)}">☎ Llamar</a><a class="gps-extra-row" style="color:#6ff0bf;font-size:11px" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>`:'';
+  }
+  const hasA=r.origin_lat!==null&&r.origin_lat!==undefined&&Number.isFinite(Number(r.origin_lat))&&r.origin_lng!==null&&r.origin_lng!==undefined&&Number.isFinite(Number(r.origin_lng));
+  const hasB=r.destination_lat!==null&&r.destination_lat!==undefined&&Number.isFinite(Number(r.destination_lat))&&r.destination_lng!==null&&r.destination_lng!==undefined&&Number.isFinite(Number(r.destination_lng));
+  const a=hasA?[Number(r.origin_lat),Number(r.origin_lng)]:null;
+  const b=hasB?[Number(r.destination_lat),Number(r.destination_lng)]:null;
+  if(a)markers.push(L.marker(a,{icon:pointIcon('A','a')}).addTo(map).bindPopup('<b>A · Punto de recogida</b><br>'+esc(r.origin_label||'Ubicación del cliente')));
+  if(b)markers.push(L.marker(b,{icon:pointIcon('B','b')}).addTo(map).bindPopup('<b>B · Destino</b><br>'+esc(r.destination_label||'Destino')));
+  await watchCustomerLocation(r.id);
+  if(driverLastPosition){
+    refreshDynamicRoute(true);
+    const bounds=L.latLngBounds([[driverLastPosition.latitude,driverLastPosition.longitude],...(r.status==='en_route'?(b?[b]:[]):(a?[a]:[]))]);
+    if(bounds.isValid())map.fitBounds(bounds,{padding:[35,35]});
+  }else if(a||b){
+    const target=r.status==='en_route'?b:a;
+    if(target)map.setView(target,15);
+    setGpsNavigationState(r.status==='en_route'?'Esperando GPS para navegar al destino':'Esperando GPS para navegar al punto de recogida');
+  }else{
+    map.setView([-24.3826,-65.4076],14);
+    setGpsNavigationState('Este viaje no tiene coordenadas suficientes');
+  }
+  if(customerLiveMarker&&!map.getBounds().contains(customerLiveMarker.getLatLng()))map.panTo(customerLiveMarker.getLatLng());
+}
+
+function rideCard(r){const status=r.status||'pending';const badge=status==='pending'?'yellow':status==='completed'?'green':status==='rejected'||status==='cancelled'?'red':'';let buttons='';if(status==='pending')buttons=`<button class="success" data-act="accept" data-id="${r.id}">Aceptar</button><button class="danger" data-act="reject" data-id="${r.id}">Rechazar</button>`;if(status==='accepted')buttons=`<button class="primary" data-act="start" data-id="${r.id}">Iniciar viaje</button>`;if(status==='en_route')buttons=`<button class="success" data-act="complete" data-id="${r.id}">Finalizar viaje</button>`;return `<article class="ride"><div class="ride-top"><span class="pill ${badge}">${esc(statusLabel[status]||status)}</span><span class="price">${money(r.quoted_amount)}</span></div><h3>${esc(r.customer_name||'Cliente')}</h3><div class="muted small">${esc(r.customer_phone||'')} · ${new Date(r.created_at).toLocaleString('es-AR')}</div><div class="route"><div class="point"><i class="dot"></i><span><b>Desde:</b> ${esc(r.origin_label)}</span></div><div class="point"><i class="dot end"></i><span><b>Hasta:</b> ${esc(r.destination_label)}</span></div></div><div class="muted small">${esc(r.service_type||'viaje')}${r.distance_km?` · ${Number(r.distance_km).toFixed(1)} km`:''}${r.duration_minutes?` · ${r.duration_minutes} min`:''}</div><div class="actions"><button class="secondary" data-act="map" data-id="${r.id}">Ver en mapa</button>${buttons}</div></article>`}
+function render(){
+  const pending=rides.filter(r=>r.status==='pending');
+  const active=rides.filter(r=>['accepted','en_route'].includes(r.status));
+  $('statTrips').textContent=historyToday.length;
+  $('statMoney').textContent=money(historyToday.reduce((sum,r)=>sum+Number(r.quoted_amount||0),0));
+  $('statPending').textContent=pending.length;
+  $('statActive').textContent=active.length;
+  const actionable=[...pending,...active].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  $('requests').innerHTML=actionable.length?actionable.map(rideCard).join(''):'<div class="empty">No hay solicitudes pendientes ni viajes en curso.</div>';
+  $('history').innerHTML=historyRides.length?historyRides.map(rideCard).join(''):'<div class="empty">Todavía no hay viajes finalizados.</div>';
+}
+let historyToday=[];
+
+function setGpsLiveChip(state,label){
+  const chip=$('gpsLiveChip');if(!chip)return;
+  chip.dataset.state=state;chip.textContent=label;
+}
+function setDriverGpsStatus(message, active=false){
+  const el=$('gpsStatus');
+  if(el){el.textContent=message;el.style.color=active?'#6ff0bf':'#9aabc0';}
+  const lower=String(message||'').toLowerCase();
+  if(active){setGpsLiveChip('active','GPS ACTIVO');}
+  else if(/solicitando|esperando|primera ubicación|primera ubicacion/.test(lower)){setGpsLiveChip('waiting','BUSCANDO GPS');}
+  else if(/sin actualización|sin actualizacion|denegado|no se pudo obtener|no permite acceder|sin señal|sin senal/.test(lower)){setGpsLiveChip('error','GPS SIN SEÑAL');}
+  else if(/detenido|inactivo|finalizado/.test(lower)){setGpsLiveChip('off','GPS INACTIVO');}
+  else{setGpsLiveChip('waiting','ESPERANDO GPS');}
+}
+function stopDriverGpsTracking(message='GPS del viaje: inactivo'){
+  if(driverGpsWatchId!==null&&navigator.geolocation)navigator.geolocation.clearWatch(driverGpsWatchId);
+  if(driverGpsTimer!==null)clearTimeout(driverGpsTimer);
+  driverGpsWatchId=null;
+  driverGpsRideId=null;
+  driverGpsSyncEnabled=false;
+  driverGpsLastSentAt=0;
+  driverGpsPendingPosition=null;
+  driverGpsSending=false;
+  driverGpsTimer=null;
+  setDriverGpsStatus(message,false);
+}
+function queueDriverGpsPosition(rideId,coords){
+  if(gpsSimulation)return;
+  if(!driverGpsRideId||driverGpsRideId!==rideId)return;
+  driverGpsPendingPosition=coords;
+  if(driverGpsSending||driverGpsTimer!==null)return;
+  const delay=Math.max(0,2000-(Date.now()-driverGpsLastSentAt));
+  driverGpsTimer=setTimeout(async()=>{
+    driverGpsTimer=null;
+    if(!driverGpsRideId||driverGpsRideId!==rideId)return;
+    const point=driverGpsPendingPosition;
+    driverGpsPendingPosition=null;
+    if(!point)return;
+    driverGpsSending=true;
+    driverGpsLastSentAt=Date.now();
+    try{
+      const {error}=await db.rpc('motoxpress_update_ride_location',{
+        p_ride_id:rideId,
+        p_lat:point.latitude,
+        p_lng:point.longitude,
+        p_accuracy_m:Number.isFinite(point.accuracy)?point.accuracy:null
+      });
+      if(error)throw error;
+      setDriverGpsStatus('GPS en vivo · ubicación sincronizada',true);
+    }catch(error){
+      console.warn('[MotoXpress GPS] No se pudo enviar la ubicación:',error);
+      setDriverGpsStatus('GPS activo · no se pudo sincronizar la última ubicación',false);
+    }finally{
+      driverGpsSending=false;
+      if(driverGpsPendingPosition&&driverGpsRideId===rideId)queueDriverGpsPosition(rideId,driverGpsPendingPosition);
+    }
+  },delay);
+}
+function startDriverGpsTracking(rideId,syncToServer=false){
+  driverGpsSyncEnabled=!!syncToServer;
+  if(!driverLastPosition)setGpsLiveChip('waiting','BUSCANDO GPS');
+  if(driverGpsBlockedRideId===rideId)return;
+  if(!navigator.geolocation){
+    setDriverGpsStatus('Este navegador no permite acceder al GPS.',false);
+    return;
+  }
+  if(driverGpsRideId===rideId&&driverGpsWatchId!==null){
+    if(driverGpsSyncEnabled)setDriverGpsStatus('GPS activo · sincronizando ubicación del viaje',true);
+    if(activeMapRide&&activeMapRide.id===rideId)refreshDynamicRoute(true);
+    return;
+  }
+  stopDriverGpsTracking('Solicitando permiso de ubicación…');
+  driverGpsRideId=rideId;
+  setDriverGpsStatus('Solicitando permiso de ubicación…',false);
+  try{
+  driverGpsWatchId=navigator.geolocation.watchPosition(position=>{
+    if(driverGpsRideId!==rideId)return;
+    driverGpsBlockedRideId=null;
+    const c=position.coords;
+    if(!Number.isFinite(c.latitude)||!Number.isFinite(c.longitude))return;
+    updateDriverMapPosition(c);
+    if(driverGpsSyncEnabled&&!gpsSimulation){
+      const moving=Date.now()-gpsLastMotionAt<12000;
+      const cadence=moving?2000:5000;
+      if(Date.now()-gpsLastServerSyncAt>=cadence){
+        gpsLastServerSyncAt=Date.now();
+        queueDriverGpsPosition(rideId,{latitude:c.latitude,longitude:c.longitude,accuracy:c.accuracy});
+      }
+      if(!driverGpsSending)setDriverGpsStatus('GPS activo · sincronización adaptativa',true);
+    }else setDriverGpsStatus(driverGpsSyncEnabled?'Modo de prueba · sin envío a Supabase':'GPS activo · yendo a recoger al cliente',true);
+  },error=>{
+    const message=error.code===1
+      ?'Permiso GPS denegado. Permití la ubicación en Brave/Chrome y reiniciá el seguimiento.'
+      :'No se pudo obtener GPS. Revisá la señal y los permisos del dispositivo.';
+    driverGpsBlockedRideId=rideId;
+    stopDriverGpsTracking(message);
+    console.warn('[MotoXpress GPS] Error de geolocalización:',error);
+  },{
+    enableHighAccuracy:true,
+    maximumAge:3000,
+    timeout:15000
+  });
+  if(driverGpsWatchId===null){
+    driverGpsBlockedRideId=rideId;
+    setDriverGpsStatus('No se pudo iniciar el GPS en este navegador.',false);
+    driverGpsRideId=null;
+  }
+  }catch(error){
+    driverGpsBlockedRideId=rideId;
+    stopDriverGpsTracking('No se pudo iniciar el GPS. Revisá los permisos del navegador.');
+    console.warn('[MotoXpress GPS] No se pudo iniciar watchPosition:',error);
+  }
+}
+
+function startGpsSimulation(){
+  if(!map){initMap();}
+  if(!activeMapRide){
+    // Simulación de demostración en Perico si aún no se seleccionó viaje.
+    activeMapRide={id:'local-gps-demo',status:'accepted',origin_lat:-24.3826,origin_lng:-65.4076,destination_lat:-24.3748,destination_lng:-65.3980,origin_label:'Punto de prueba',destination_label:'Destino de prueba',customer_name:'Cliente de prueba'};
+    setGpsNavigationState('Simulación local · recorrido de demostración');
+  }
+  if(gpsSimulationTimer)clearInterval(gpsSimulationTimer);
+  gpsSimulation=true;gpsSimulationPaused=false;gpsSimulationIndex=0;gpsTrailPoints=[];
+  const base=driverLastPosition?[driverLastPosition.latitude,driverLastPosition.longitude]:[-24.3826,-65.4076];
+  const target=activeMapRide.status==='en_route'?[Number(activeMapRide.destination_lat),Number(activeMapRide.destination_lng)]:[Number(activeMapRide.origin_lat),Number(activeMapRide.origin_lng)];
+  const end=target.every(Number.isFinite)?target:[base[0]+.006,base[1]+.006];
+  const points=Array.from({length:30},(_,i)=>[base[0]+(end[0]-base[0])*i/29,base[1]+(end[1]-base[1])*i/29]);
+  gpsSimulation={points,base,end};
+  $('gpsSimulationBadge').classList.add('on');$('gpsSimulationStatus').textContent='Simulación en marcha: movimiento local de prueba.';
+  $('gpsSimStartBtn').disabled=true;$('gpsSimStopBtn').disabled=false;$('gpsSimLossBtn').disabled=false;$('gpsSimRecoverBtn').disabled=true;
+  if(driverGpsWatchId!==null)navigator.geolocation.clearWatch(driverGpsWatchId);
+  driverGpsWatchId=null;driverGpsRideId=null;driverGpsSyncEnabled=false;
+  gpsSimulationTimer=setInterval(()=>{
+    if(!gpsSimulation||gpsSimulationPaused)return;
+    const p=gpsSimulation.points[Math.min(gpsSimulationIndex,gpsSimulation.points.length-1)];
+    gpsSimulationIndex=Math.min(gpsSimulationIndex+1,gpsSimulation.points.length-1);
+    updateDriverMapPosition({latitude:p[0],longitude:p[1],accuracy:8});
+    if(gpsSimulationIndex===gpsSimulation.points.length-1){gpsSimulationIndex=0;gpsSimulationStatus('Recorrido de demostración completado. Reiniciando…');}
+  },1800);
+  refreshDynamicRoute(true);
+}
+function gpsSimulationStatus(message){const el=$('gpsSimulationStatus');if(el)el.textContent=message;}
+function simulateGpsDeviation(){
+  if(!gpsSimulation){startGpsSimulation();}
+  if(!gpsSimulation)return;
+  gpsSimulationPaused=true;
+  const p=gpsSimulation.points[Math.min(gpsSimulationIndex,gpsSimulation.points.length-1)];
+  const deviated=[p[0]+.0022,p[1]+.0018];
+  gpsSimulationPaused=false;
+  updateDriverMapPosition({latitude:deviated[0],longitude:deviated[1],accuracy:9});
+  checkRouteDeviation(deviated);
+  gpsSimulationStatus('Desvío simulado. Comprobá el aviso y el recálculo de ruta.');
+}
+function simulateGpsLoss(){if(!gpsSimulation)return;gpsSimulationPaused=true;$('gpsSimLossBtn').disabled=true;$('gpsSimRecoverBtn').disabled=false;const el=$('gpsDriverState');if(el)el.textContent='GPS simulado sin señal';gpsSimulationStatus('Pérdida GPS simulada. La ruta y los datos no se envían.');triggerGpsAlert('gps-lost','Pérdida GPS simulada.');}
+function recoverGpsSimulation(){if(!gpsSimulation)return;gpsSimulationPaused=false;$('gpsSimLossBtn').disabled=false;$('gpsSimRecoverBtn').disabled=true;gpsLastSeenAt=Date.now();gpsLastAlertKey='';const el=$('gpsDriverState');if(el)el.textContent='GPS recuperado · simulación';gpsSimulationStatus('GPS simulado recuperado.');triggerGpsAlert('gps-recovered','Se recuperó la señal GPS.');}
+function stopGpsSimulation(){if(gpsSimulationTimer)clearInterval(gpsSimulationTimer);gpsSimulationTimer=null;gpsSimulation=null;gpsSimulationPaused=false;gpsSimulationIndex=0;$('gpsSimulationBadge').classList.remove('on');$('gpsSimStartBtn').disabled=false;$('gpsSimStopBtn').disabled=true;$('gpsSimLossBtn').disabled=true;$('gpsSimRecoverBtn').disabled=true;gpsSimulationStatus('Simulación apagada. Las ubicaciones reales vuelven a estar habilitadas.');gpsLastAccepted=null;gpsLastSeenAt=0;}
+$('gpsSimStartBtn').addEventListener('click',startGpsSimulation);
+$('gpsSimDeviationBtn').addEventListener('click',simulateGpsDeviation);
+$('gpsSimLossBtn').addEventListener('click',simulateGpsLoss);
+$('gpsSimRecoverBtn').addEventListener('click',recoverGpsSimulation);
+$('gpsSimStopBtn').addEventListener('click',()=>{stopGpsSimulation();if(activeMapRide&&['accepted','en_route'].includes(activeMapRide.status))startDriverGpsTracking(activeMapRide.id,activeMapRide.status==='en_route');});
+$('gpsRetryBtn').addEventListener('click',()=>{if(activeMapRide){driverGpsBlockedRideId=null;startDriverGpsTracking(activeMapRide.id,activeMapRide.status==='en_route');}else setDriverGpsStatus('Seleccioná un viaje para iniciar el GPS.',false);});
+$('gpsMuteBtn').addEventListener('click',()=>{gpsAlertsMuted=!gpsAlertsMuted;$('gpsMuteBtn').textContent=gpsAlertsMuted?'🔇 Alertas silenciadas':'🔊 Alertas activadas';$('gpsMuteBtn').setAttribute('aria-pressed',String(gpsAlertsMuted));});
+if(!gpsHealthTimer)gpsHealthTimer=setInterval(updateGpsHealthUI,5000);
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){gpsVisibilityHiddenAt=Date.now();gpsBackgroundWarningShown=true;return;}
+  if(gpsVisibilityHiddenAt){const away=Math.round((Date.now()-gpsVisibilityHiddenAt)/1000);gpsVisibilityHiddenAt=0;
+    if(away>10){setGpsNavigationState(`Volviste al panel tras ${away} s. Actualizando ubicación y ruta…`);if(driverGpsRideId&&!gpsSimulation)startDriverGpsTracking(driverGpsRideId,driverGpsSyncEnabled);if(driverLastPosition)refreshDynamicRoute(true);}
+  }
+});
+window.addEventListener('pageshow',()=>{if(driverGpsRideId&&!gpsSimulation){startDriverGpsTracking(driverGpsRideId,driverGpsSyncEnabled);if(driverLastPosition)refreshDynamicRoute(true);}});
+window.addEventListener('pagehide',()=>{if(driverGpsRideId)setDriverGpsStatus('Panel en segundo plano · el navegador puede suspender el GPS',false);});
+
+function setPushStatus(message,ok=false){
+  const el=$('pushStatus');if(!el)return;
+  el.textContent=message;el.style.color=ok?'#6ff0bf':'#9aabc0';
+}
+function urlBase64ToUint8Array(value){
+  const padding='='.repeat((4-value.length%4)%4);
+  const base64=(value+padding).replace(/-/g,'+').replace(/_/g,'/');
+  const raw=atob(base64);const output=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++)output[i]=raw.charCodeAt(i);
+  return output;
+}
+async function getPushRegistration(){
+  if(!('serviceWorker' in navigator)||!('PushManager' in window))throw new Error('Este navegador no admite notificaciones Push. Probá con Chrome actualizado en Android.');
+  const baseUrl=new URL('./',window.location.href);
+  const swUrl=new URL('motoxpress-sw.js',baseUrl);
+  const registration=await navigator.serviceWorker.register(swUrl,{scope:baseUrl.pathname,updateViaCache:'none'});
+  await navigator.serviceWorker.ready;
+  return registration;
+}
+async function refreshPushStatus(){
+  const button=$('pushBtn');if(!button)return;
+  if(!('Notification' in window)||!('PushManager' in window)||!('serviceWorker' in navigator)){
+    button.disabled=true;button.textContent='Push no compatible';setPushStatus('Este navegador no admite Push API / Service Worker.');return;
+  }
+  if(Notification.permission==='denied'){
+    button.textContent='Permiso bloqueado';button.disabled=true;setPushStatus('El permiso está bloqueado en el navegador. Habilitalo desde los ajustes del sitio.');return;
+  }
+  if(!VAPID_PUBLIC_KEY||VAPID_PUBLIC_KEY.startsWith('PEGAR_')){
+    button.textContent='Configurar notificaciones';button.disabled=false;setPushStatus('Falta pegar la clave pública VAPID en este archivo.');return;
+  }
+  try{
+    pushRegistration=await getPushRegistration();
+    pushSubscription=await pushRegistration.pushManager.getSubscription();
+    pushStored=false;
+    if(pushSubscription){
+      if(!currentUser)throw new Error('Iniciá sesión para verificar la suscripción Push.');
+      const {data,error}=await db.from('driver_push_subscriptions').select('id').eq('user_id',currentUser.id).eq('endpoint',pushSubscription.endpoint).maybeSingle();
+      if(error)throw new Error('No se pudo verificar la suscripción en Supabase: '+error.message);
+      pushStored=!!data;
+      if(pushStored){button.textContent='Desactivar notificaciones';setPushStatus('Notificaciones activadas en este dispositivo.',true)}
+      else{button.textContent='Completar activación';setPushStatus('El navegador ya tiene una suscripción, pero falta registrarla en Supabase. Tocá para completar.');}
+    }else{button.textContent='🔔 Activar notificaciones';setPushStatus(Notification.permission==='granted'?'Permiso concedido · falta activar Push.':'Se pedirá permiso al activar.');}
+  }catch(error){button.textContent='Reintentar notificaciones';setPushStatus((error.message||'No se pudo preparar el servicio de notificaciones.')+' Verificá que motoxpress-sw.js esté publicado junto al panel en la misma carpeta.');}
+}
+async function enablePushNotifications(){
+  if(!currentUser)throw new Error('Primero iniciá sesión como conductor.');
+  if(!VAPID_PUBLIC_KEY||VAPID_PUBLIC_KEY.startsWith('PEGAR_'))throw new Error('Falta configurar la clave pública VAPID en el panel.');
+  if(!window.isSecureContext)throw new Error('Push necesita HTTPS. GitHub Pages lo admite; no funciona abriendo el HTML como archivo local.');
+  if(Notification.permission==='denied')throw new Error('El permiso de notificaciones está bloqueado. Habilitalo desde los ajustes del sitio en el navegador.');
+  let permission=Notification.permission;
+  if(permission==='default')permission=await Notification.requestPermission();
+  if(permission!=='granted')throw new Error('No se concedió el permiso para mostrar notificaciones.');
+  pushRegistration=await getPushRegistration();
+  pushSubscription=await pushRegistration.pushManager.getSubscription();
+  if(!pushSubscription){
+    pushSubscription=await pushRegistration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(VAPID_PUBLIC_KEY)});
+  }
+  const subscriptionData={...pushSubscription.toJSON(),panelUrl:window.location.href};
+  const {error}=await db.from('driver_push_subscriptions').upsert({user_id:currentUser.id,endpoint:pushSubscription.endpoint,subscription:subscriptionData},{onConflict:'user_id,endpoint'});
+  if(error)throw new Error('Push quedó activado en el navegador, pero no se pudo guardar en Supabase: '+error.message+'. Revisá que esté aplicada la migración y expuesta la tabla.');
+  pushStored=true;
+  setPushStatus('¡Listo! Este dispositivo recibirá avisos de nuevas solicitudes.',true);
+  $('pushBtn').textContent='Desactivar notificaciones';
+}
+async function disablePushNotifications(){
+  if(!pushRegistration)pushRegistration=await getPushRegistration();
+  pushSubscription=pushSubscription||await pushRegistration.pushManager.getSubscription();
+  if(!pushSubscription){await refreshPushStatus();return;}
+  const endpoint=pushSubscription.endpoint;
+  const {error}=await db.from('driver_push_subscriptions').delete().eq('user_id',currentUser.id).eq('endpoint',endpoint);
+  if(error)throw error;
+  await pushSubscription.unsubscribe();pushSubscription=null;pushStored=false;
+  setPushStatus('Notificaciones desactivadas en este dispositivo.');$('pushBtn').textContent='🔔 Activar notificaciones';
+}
+$('pushBtn').addEventListener('click',async()=>{
+  if(pushBusy)return;pushBusy=true;$('pushBtn').disabled=true;
+  try{
+    if(pushStored)await disablePushNotifications();
+    else await enablePushNotifications();
+  }catch(error){console.error('[MotoXpress Push]',error);setPushStatus(error.message||'No se pudo configurar Push.');alert(error.message||'No se pudo configurar Push.');}
+  finally{pushBusy=false;$('pushBtn').disabled=false;await refreshPushStatus();}
+});
+async function removePushOnLogout(){
+  try{
+    if(!pushRegistration)pushRegistration=await getPushRegistration();
+    const sub=pushSubscription||await pushRegistration.pushManager.getSubscription();
+    if(sub&&currentUser){await db.from('driver_push_subscriptions').delete().eq('user_id',currentUser.id).eq('endpoint',sub.endpoint);await sub.unsubscribe();}
+  }catch(error){console.warn('[MotoXpress Push] No se pudo limpiar la suscripción al cerrar sesión:',error)}
+  pushSubscription=null;pushRegistration=null;pushStored=false;
+}
+
+async function fetchAllRows(buildQuery){
+  const rows=[];
+  const pageSize=1000;
+  for(let from=0; ;from+=pageSize){
+    const {data,error}=await buildQuery().range(from,from+pageSize-1);
+    if(error)throw error;
+    rows.push(...(data||[]));
+    if(!data||data.length<pageSize)break;
+  }
+  return rows;
+}
+async function loadRides(){
+  if(!currentUser)return;
+  const today=new Date();
+  today.setHours(0,0,0,0);
+  const todayISO=today.toISOString();
+  const [pending,active,todayCompleted,recentHistory]=await Promise.all([
+    fetchAllRows(()=>db.from('ride_requests').select('*').eq('status','pending').order('created_at',{ascending:false})),
+    fetchAllRows(()=>db.from('ride_requests').select('*').eq('driver_user_id',currentUser.id).in('status',['accepted','en_route']).order('created_at',{ascending:false})),
+    fetchAllRows(()=>db.from('ride_requests').select('id,quoted_amount,completed_at').eq('driver_user_id',currentUser.id).eq('status','completed').gte('completed_at',todayISO).order('completed_at',{ascending:false})),
+    db.from('ride_requests').select('*').eq('driver_user_id',currentUser.id).in('status',['completed','rejected','cancelled']).order('updated_at',{ascending:false}).limit(12)
+  ]);
+  if(recentHistory.error)throw recentHistory.error;
+  rides=[...(pending||[]),...(active||[])];
+  historyToday=todayCompleted||[];
+  historyRides=recentHistory.data||[];
+  render();
+  const gpsRide=rides.filter(r=>['accepted','en_route'].includes(r.status)).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at))[0];
+  if(gpsRide){startDriverGpsTracking(gpsRide.id,gpsRide.status==='en_route');if(!activeMapRide)showRideMap(gpsRide).catch(e=>console.warn('[MotoXpress GPS] No se pudo abrir el mapa del viaje activo:',e));}
+  else if(driverGpsRideId)stopDriverGpsTracking('GPS del viaje: detenido');
+}
+async function act(action,id){const fn={accept:'motoxpress_accept_ride',reject:'motoxpress_reject_ride',start:'motoxpress_start_ride',complete:'motoxpress_complete_ride'}[action];if(!fn)return;const labels={accept:'¿Aceptar esta solicitud?',reject:'¿Rechazar esta solicitud?',start:'¿Confirmás que ya estás con el cliente y querés iniciar el viaje hacia su destino?',complete:'¿Confirmar que el viaje terminó?'};if(!confirm(labels[action]))return;const {data,error}=await db.rpc(fn,{p_ride_id:id});if(error){alert('No se pudo realizar la acción: '+error.message);return}if(action==='complete')stopDriverGpsTracking('Viaje finalizado · GPS detenido');await loadRides();if(action==='start')startDriverGpsTracking(id,true);if(action==='accept'||action==='start'||action==='complete'){$('connection').textContent='Sincronizado';$('connection').className='pill green'}if(data?.[0])await showRideMap(data[0]);}
+$('requests').addEventListener('click',async e=>{const b=e.target.closest('button[data-act]');if(!b)return;const r=rides.find(x=>x.id===b.dataset.id);if(!r)return;if(b.dataset.act==='map'){await showRideMap(r);if(['accepted','en_route'].includes(r.status))startDriverGpsTracking(r.id,r.status==='en_route');return}await act(b.dataset.act,b.dataset.id)});
+$('history').addEventListener('click',async e=>{const b=e.target.closest('button[data-act="map"]');if(!b)return;const r=rides.find(x=>x.id===b.dataset.id);if(r)await showRideMap(r)});
+async function enterSession(session){
+  currentUser=session.user;
+  const {data:profile,error}=await db.from('driver_profiles').select('display_name,is_active').eq('user_id',currentUser.id).maybeSingle();
+  if(error||!profile||!profile.is_active){await db.auth.signOut();throw new Error('Esta cuenta no tiene un perfil de conductor activo autorizado.')}
+  // Entrega explícitamente el JWT vigente al cliente Realtime antes de abrir el canal.
+  if(session.access_token)db.realtime.setAuth(session.access_token);
+  $('loginCard').classList.add('hidden');
+  $('dashboard').classList.remove('hidden');
+  await refreshPushStatus();
+  $('connection').textContent='Conectando en vivo…';
+  $('connection').className='pill yellow';
+  initMap();
+  if(!window.customerLocationFreshnessTimer)window.customerLocationFreshnessTimer=window.setInterval(refreshCustomerLocationFreshness,5000);
+  if(realtime){await db.removeChannel(realtime);realtime=null;}
+  realtimeLoadQueue=Promise.resolve();
+  realtime=db.channel('driver-ride-requests')
+    .on('postgres_changes',{event:'*',schema:'public',table:'ride_requests'},payload=>{
+      console.info('[MotoXpress Realtime] Cambio recibido:',payload.eventType,payload.new?.id||payload.old?.id||'');
+      // Serializa las recargas para evitar que dos eventos simultáneos se pisen.
+      realtimeLoadQueue=realtimeLoadQueue.then(()=>loadRides()).catch(e=>console.error('[MotoXpress Realtime] Error al actualizar:',e));
+    })
+    .subscribe((status,err)=>{
+      if(status==='SUBSCRIBED'){
+        $('connection').textContent='En vivo';
+        $('connection').className='pill green';
+        // Sincroniza nuevamente al confirmar la suscripción y evita perder cambios
+        // ocurridos mientras se abría el WebSocket.
+        realtimeLoadQueue=realtimeLoadQueue.then(()=>loadRides()).catch(e=>console.error('[MotoXpress] Error en sincronización inicial:',e));
+      }else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){
+        $('connection').textContent=status==='TIMED_OUT'?'Tiempo de espera agotado':'Sin conexión en vivo';
+        $('connection').className='pill yellow';
+        console.warn('[MotoXpress Realtime] Estado:',status,err||'sin detalle');
+      }
+    });
+  // Carga inicial sin esperar al WebSocket; al recibir SUBSCRIBED se vuelve a sincronizar.
+  await loadRides();
+}
+$('loginBtn').addEventListener('click',async()=>{const email=$('email').value.trim(),password=$('password').value;$('loginError').textContent='';if(!db){$('loginError').textContent='No se pudo cargar el servicio de acceso. Revisá tu conexión a internet o abrí el panel en Brave/Chrome sin bloqueadores y volvé a intentar.';return}if(!email||!password){$('loginError').textContent='Ingresá tu correo y contraseña.';return}$('loginBtn').disabled=true;$('loginBtn').textContent='INGRESANDO…';try{const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await enterSession(data.session)}catch(e){$('loginError').textContent=e.message||'No se pudo iniciar sesión.'}finally{$('loginBtn').disabled=false;$('loginBtn').textContent='ENTRAR AL PANEL'}});
+$('logoutBtn').addEventListener('click',async()=>{stopGpsSimulation();stopDriverGpsTracking('GPS del viaje: detenido al cerrar sesión');await removePushOnLogout();if(customerLocationChannel){await db.removeChannel(customerLocationChannel);customerLocationChannel=null}selectedRideId=null;customerLocationLastRow=null;if(driverLiveMarker&&map){map.removeLayer(driverLiveMarker);driverLiveMarker=null}if(driverAccuracyCircle&&map){map.removeLayer(driverAccuracyCircle);driverAccuracyCircle=null}driverLastPosition=null;setDriverFollow(true);if(window.customerLocationFreshnessTimer){clearInterval(window.customerLocationFreshnessTimer);window.customerLocationFreshnessTimer=null}if(realtime){await db.removeChannel(realtime);realtime=null}await db.auth.signOut();currentUser=null;rides=[];historyToday=[];historyRides=[];$('dashboard').classList.add('hidden');$('loginCard').classList.remove('hidden');$('password').value=''});
+$('refreshBtn').addEventListener('click',()=>loadRides().catch(e=>alert(e.message)));
+if(db){db.auth.getSession().then(async({data})=>{if(data.session){try{await enterSession(data.session)}catch(e){$('loginError').textContent=e.message}}}).catch(e=>console.error('[MotoXpress] No se pudo recuperar la sesión:',e));}else{$('loginError').textContent='No se pudo cargar el servicio de acceso. Revisá tu conexión a internet y recargá el panel.'}
+$('clock').textContent=new Date().toLocaleDateString('es-AR',{weekday:'short',day:'2-digit',month:'short'});setInterval(()=>{$('clock').textContent=new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})},30000);
+</script>
+
+<script>
+// MotoXpress PWA · registro en /conductor/. Reutiliza el mismo registro que usa Push.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./motoxpress-sw.js', {scope: './', updateViaCache: 'none'})
+      .catch(error => console.warn('[MotoXpress PWA Conductor] No se pudo registrar el Service Worker:', error));
+  });
+}
+</script>
+</body>
+</html>
